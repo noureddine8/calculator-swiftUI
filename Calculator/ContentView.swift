@@ -8,14 +8,32 @@
 import SwiftUI
 
 struct ContentView: View {
+    var contentVM: ContentVMProtocol = ContentVM()
+
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            TextView(operationText: contentVM.operationText)
+            if !contentVM.result.isEmpty {
+                TextView(operationText: contentVM.result)
+            }
+            ForEach(contentVM.calculatorButtons, id: \.self) { row in
+                HStack() {
+                    ForEach(row, id: \.self) { button in
+                        Spacer()
+                        CalcButtonView(button: button) {
+                            contentVM.buttonPressed(button: button)
+                        }
+                        Spacer()
+                    }
+                }
+            }
         }
-        .padding()
+        .padding(.top, 100)
+        .padding(.bottom)
+        .padding(.horizontal)
+        .background(Color.black)
+        .clipShape(.rect(cornerRadius: 24))
+        .padding(28)
     }
 }
 
